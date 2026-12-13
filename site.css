@@ -30,7 +30,7 @@
 .psc ul { list-style: none; }
 .psc img { max-width: 100%; height: auto; display: block; }
 .psc h1, .psc h2, .psc h3 { font-family: inherit; color: var(--psc-ink); line-height: 1.15; letter-spacing: -0.01em; }
-.psc h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; }
+.psc h1 { font-size: clamp(2.1rem, 4.2vw, 3.2rem); font-weight: 800; }
 .psc h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 800; margin-bottom: .75rem; }
 .psc h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; }
 .psc p + p { margin-top: 1rem; }
@@ -54,19 +54,19 @@
 .psc-skip:focus { top: 1rem; }
 
 /* Buttons – min 44px target (WCAG 2.5.8 asks 24px; we go further) */
-.psc-btn {
+.psc .psc-btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px;
   font-weight: 700; font-size: 1rem; text-decoration: none; line-height: 1.2;
   border: 2px solid transparent; transition: transform .15s ease, background-color .15s ease;
 }
-.psc-btn:hover { transform: translateY(-1px); }
-.psc-btn--primary { background: var(--psc-orange-ink); color: #fff; }
-.psc-btn--primary:hover { background: #9a3412; }
-.psc-btn--ghost { border-color: var(--psc-orange-ink); color: var(--psc-orange-ink); background: #fff; }
-.psc-btn--ghost:hover { background: var(--psc-orange-soft); }
-.psc-btn--light { background: #fff; color: var(--psc-ink); }
-.psc-btn--outline-light { border-color: #fff; color: #fff; }
+.psc .psc-btn:hover { transform: translateY(-1px); }
+.psc .psc-btn--primary { background: var(--psc-orange-ink); color: #fff; }
+.psc .psc-btn--primary:hover { background: #9a3412; }
+.psc .psc-btn--ghost { border-color: var(--psc-orange-ink); color: var(--psc-orange-ink); background: #fff; }
+.psc .psc-btn--ghost:hover { background: var(--psc-orange-soft); }
+.psc .psc-btn--light { background: #fff; color: var(--psc-ink); }
+.psc .psc-btn--outline-light { border-color: #fff; color: #fff; }
 .psc-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 
 .psc-eyebrow {
@@ -80,13 +80,13 @@
 
 /* Header */
 .psc-header { background: #fff; position: relative; z-index: 50; }
-.psc-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 84px; }
-.psc-logo img { width: 200px; height: auto; }
+.psc-header__inner { max-width: 1400px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 84px; }
+.psc-logo img { width: 180px; height: auto; }
 .psc-bar { height: 8px; background: linear-gradient(90deg, var(--psc-green), var(--psc-orange) 55%); }
-.psc-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; }
+.psc-nav ul { display: flex; flex-wrap: nowrap; align-items: center; gap: .15rem; }
 .psc-nav a:not(.psc-btn) {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem;
-  color: var(--psc-ink); text-decoration: none; font-weight: 600; font-size: .92rem; border-radius: 8px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem;
+  color: var(--psc-ink); text-decoration: none; font-weight: 600; font-size: .88rem; white-space: nowrap; border-radius: 8px;
 }
 .psc-nav a:not(.psc-btn):hover { background: var(--psc-orange-soft); }
 .psc-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--psc-orange); }
@@ -102,7 +102,7 @@
 .psc-menu-btn__bars::before { position: absolute; top: -6px; }
 .psc-menu-btn__bars::after { position: absolute; top: 6px; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1320px) {
   .psc-menu-btn { display: inline-flex; }
   .psc-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--psc-line); box-shadow: 0 20px 40px rgba(0,0,0,.08); }
   .psc-nav.is-open { display: block; }
@@ -193,6 +193,7 @@
   .psc-footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
+  .psc-pillars ul { justify-content: flex-start; }
   .psc-cards, .psc-footer__grid { grid-template-columns: 1fr; }
   .psc-actions .psc-btn { width: 100%; }
 }
