@@ -47,7 +47,8 @@
   addHead("link", { rel: "preconnect", href: "https://fonts.googleapis.com" });
   addHead("link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" });
   addHead("link", { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" });
-  addHead("link", { rel: "stylesheet", href: BASE + "site.css" });
+  // Minute-stamped so style changes show within a minute, not after the 10-minute browser cache
+  addHead("link", { rel: "stylesheet", href: BASE + "site.css?v=" + Math.floor(Date.now() / 60000) });
 
   function get(path) {
     return fetch(BASE + path, { cache: "no-cache" }).then(function (r) {
