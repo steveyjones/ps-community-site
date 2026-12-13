@@ -242,7 +242,7 @@
     function assurance() {
       return '<ul class="s1a-assure">' +
         "<li>Only free times are shown, so there is no double booking.</li>" +
-        "<li>" + (cfg.bufferMinutes || 30) + " minutes of set-up time is built in before and after you.</li>" +
+        "<li>" + (cfg.bufferMinutes || 30) + " minutes is kept free between bookings for set-up and cleaning.</li>" +
         (cfg.deposit ? "<li>The " + money(cfg.deposit) + " deposit is refunded within " + (cfg.depositRefundDays || 3) + " working days of your session.</li>" : "") +
         (cfg.paymentsOnline ? "<li>Secure card payment by Stripe.</li>" : "<li>We will confirm your booking and send a secure payment link.</li>") + "</ul>";
     }
