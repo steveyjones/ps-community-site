@@ -226,8 +226,10 @@
 .s1a-assure li { position: relative; padding-left: 1.4rem; margin: .45rem 0; }
 .s1a-assure li::before { content: "✓"; position: absolute; left: 0; color: var(--amber); font-weight: 700; }
 @media (max-width: 900px) { .s1a-summary { position: static; } }
-.s1a-cal { margin-top: 1.25rem; background: #fff; border-radius: var(--radius); overflow: hidden; }
-.s1a-cal iframe { width: 100%; min-height: 720px; border: 0; display: block; }
+.s1a-cal { margin-top: 1.25rem; background: #141518; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+/* GHL's booking widget only comes in white with a blue accent. Inverting it gives a
+   charcoal background, light text and an amber-toned accent that match the site. */
+.s1a-cal iframe { width: 100%; min-height: 720px; border: 0; display: block; filter: invert(0.92); }
 .s1a-soon { margin-top: 1.25rem; padding: 1.75rem; border: 2px dashed var(--line); border-radius: var(--radius); }
 .s1a-soon p { color: var(--muted); }
 
