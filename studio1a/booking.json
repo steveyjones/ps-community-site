@@ -1,0 +1,119 @@
+{
+  "_readme": "Prices and GHL calendar links for the booking chooser. Prices are proposals to confirm with Rich. Paste each GHL calendar's booking link into calendarUrl; an empty calendarUrl shows a 'send us your preferred time' message instead.",
+  "ghlOrigin": "https://app.positivesigns.uk",
+  "enquiryFormUrl": "",
+  "email": "hello@positivesigns.community",
+  "phone": "020 8064 0192",
+  "deposit": 100,
+  "depositRefundDays": 3,
+  "bufferMinutes": 30,
+  "types": [
+    {
+      "id": "hourly",
+      "name": "Hourly studio hire",
+      "lead": "The studio, lights and kit for a quick shoot or recording.",
+      "question": "How long do you need the studio?",
+      "help": "Need four hours or more? A half or full day works out cheaper.",
+      "options": [
+        {
+          "id": "hourly-1",
+          "label": "1 hour",
+          "duration": "1 hour",
+          "price": 60,
+          "calendarUrl": ""
+        },
+        {
+          "id": "hourly-2",
+          "label": "2 hours",
+          "duration": "2 hours",
+          "price": 120,
+          "calendarUrl": ""
+        },
+        {
+          "id": "hourly-3",
+          "label": "3 hours",
+          "duration": "3 hours",
+          "price": 180,
+          "calendarUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "name": "Half or full day",
+      "lead": "Longer shoots, workshops and batch content days.",
+      "question": "Half day or full day?",
+      "options": [
+        {
+          "id": "half-day",
+          "label": "Half day",
+          "detail": "4 hours, morning, afternoon or evening",
+          "duration": "4 hours",
+          "price": 200,
+          "calendarUrl": ""
+        },
+        {
+          "id": "full-day",
+          "label": "Full day",
+          "detail": "8 hours of studio time",
+          "duration": "8 hours",
+          "price": 360,
+          "calendarUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "podcast",
+      "name": "Podcast package",
+      "lead": "Studio, podcast mics, cameras and set-up, ready when you arrive.",
+      "options": [
+        {
+          "id": "podcast-2",
+          "label": "Podcast package",
+          "detail": "2 hours with set-up, recording and files",
+          "duration": "2 hours",
+          "price": 150,
+          "calendarUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "assisted",
+      "name": "Studio with a videographer",
+      "lead": "Our videographer runs cameras, lights and sound so you can focus on talking.",
+      "question": "How long do you need?",
+      "options": [
+        {
+          "id": "assisted-2",
+          "label": "2 hours with videographer",
+          "duration": "2 hours",
+          "price": 190,
+          "calendarUrl": ""
+        },
+        {
+          "id": "assisted-4",
+          "label": "Half day with videographer",
+          "duration": "4 hours",
+          "price": 340,
+          "calendarUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "corporate",
+      "kind": "link",
+      "href": "#/contact",
+      "name": "Corporate or bespoke project",
+      "lead": "Multi-day shoots, team filming, BSL content or anything else. We will send you a quote.",
+      "metaText": "Get a quote"
+    },
+    {
+      "id": "member",
+      "kind": "link",
+      "href": "#/memberships",
+      "name": "I'm a member",
+      "lead": "Memberships launch in 2027. Join the waiting list for priority booking.",
+      "metaText": "Find out more"
+    }
+  ]
+}
