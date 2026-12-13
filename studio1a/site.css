@@ -1,7 +1,7 @@
 /* Studio 1A Upminster – styles. Scoped under .s1a so GoHighLevel CSS does not clash.
    Dark charcoal identity with a warm amber accent. Contrast pairs (WCAG 2.2 AA):
-   text #f3f1ec on #141518 = 16.9:1, muted #b9b5ad on #141518 = 9.0:1,
-   amber #f5b341 on #141518 = 10.1:1, button text #141518 on amber = 10.1:1. */
+   text #f3f1ec on #141518 = 16.2:1, muted #b9b5ad on #141518 = 8.9:1,
+   amber #f5b341 on #141518 = 9.9:1, button text #141518 on amber = 9.9:1. */
 
 .s1a {
   --bg: #141518;

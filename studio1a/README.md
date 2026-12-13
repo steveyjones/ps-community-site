@@ -43,4 +43,4 @@ Set `enquiryFormUrl` to a GHL form's link to show the form on the contact page.
 Skip link, landmarks, one `h1` per page, visible focus, 44px+ targets, real buttons with
 `aria-expanded` / `aria-pressed` / `aria-current="step"`, focus moves to each new step's
 heading, a polite live region announces the step, and motion is off for
-`prefers-reduced-motion`. Contrast: body text 16.9:1, muted 9.0:1, amber 10.1:1.
+`prefers-reduced-motion`. Contrast: body text 16.2:1, muted 8.9:1, amber 9.9:1.
