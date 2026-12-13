@@ -160,7 +160,7 @@
     // FAQ accordions use <details>, nothing to do. Booking chooser:
     scope.querySelectorAll("[data-s1a-form]").forEach(function (slot) {
       if (cfg.enquiryFormUrl) {
-        slot.innerHTML = '<div class="s1a-cal"><iframe src="' + esc(cfg.enquiryFormUrl) + '" title="Enquiry form" style="min-height:640px"></iframe></div>';
+        slot.innerHTML = '<div class="s1a-form"><iframe src="' + esc(cfg.enquiryFormUrl) + '" title="Send us a message" id="s1a-enquiry-form" data-form-id="' + esc(cfg.enquiryFormUrl.split("/").pop()) + '"></iframe></div>';
         loadEmbedScript();
       } else {
         slot.innerHTML = '<p class="s1a-muted">Email <a href="mailto:' + esc(cfg.email || "") + '">' + esc(cfg.email || "") + "</a>" +

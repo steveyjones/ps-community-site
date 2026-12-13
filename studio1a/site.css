@@ -247,6 +247,9 @@
 .s1a-card--link strong { color: var(--text); }
 .s1a-card--link:hover, .s1a-card--link:focus-visible { border-color: var(--amber); }
 @media (max-width: 900px) { .s1a .s1a-rent iframe { min-height: 1900px; } .s1a-rent__how, .s1a-rent__links { grid-template-columns: 1fr; } }
+/* Enquiry form: GHL's form is white with a blue button; inverting it gives a dark panel and an amber button (the button is set to #0042CA in GHL for this) */
+.s1a-form { margin-top: 1.25rem; border-radius: var(--radius); overflow: hidden; }
+.s1a .s1a-form iframe { width: 100%; min-height: 640px; border: 0; display: block; filter: invert(0.92); }
 .s1a-soon { margin-top: 1.25rem; padding: 1.75rem; border: 2px dashed var(--line); border-radius: var(--radius); }
 .s1a-soon p { color: var(--muted); }
 
