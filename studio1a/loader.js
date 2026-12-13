@@ -234,7 +234,7 @@
         rows += '<div class="s1a-summary__row"><span>Studio time</span><strong>' + esc(o.duration) + "</strong></div>";
         rows += '<div class="s1a-summary__row"><span>Price</span><strong>' + money(o.price) + "</strong></div>";
         if (cfg.deposit) rows += '<div class="s1a-summary__row"><span>Refundable deposit</span><strong>' + money(cfg.deposit) + "</strong></div>";
-        rows += '<div class="s1a-summary__row s1a-summary__total"><span>Total today</span><strong>' + money(o.price + (cfg.deposit || 0)) + "</strong></div>";
+        rows += '<div class="s1a-summary__row s1a-summary__total"><span>' + (cfg.paymentsOnline ? "Total today" : "Total") + "</span><strong>" + money(o.price + (cfg.deposit || 0)) + "</strong></div>";
       }
       summary.innerHTML = "<h3>Your booking</h3>" + rows + assurance();
     }
@@ -244,7 +244,7 @@
         "<li>Only free times are shown, so there is no double booking.</li>" +
         "<li>" + (cfg.bufferMinutes || 30) + " minutes of set-up time is built in before and after you.</li>" +
         (cfg.deposit ? "<li>The " + money(cfg.deposit) + " deposit is refunded within " + (cfg.depositRefundDays || 3) + " working days of your session.</li>" : "") +
-        "<li>Secure card payment by Stripe.</li></ul>";
+        (cfg.paymentsOnline ? "<li>Secure card payment by Stripe.</li>" : "<li>We will confirm your booking and send a secure payment link.</li>") + "</ul>";
     }
 
     function card(attrs, title, lead, meta, extraClass) {
@@ -279,7 +279,7 @@
       var back = t.options.length > 1 ? 2 : 1;
       var html = '<button type="button" class="s1a-back" data-back="' + back + '">← ' + (back === 2 ? "Change option" : "Change booking type") + "</button>" +
         "<h2>Pick a date and time</h2>" +
-        '<p class="s1a-muted">' + esc(state.type.name) + ", " + esc(o.label.toLowerCase()) + (o.label === o.duration ? "" : " (" + esc(o.duration) + ")") + ". Times shown are the start time. Then add your details and pay securely to confirm.</p>";
+        '<p class="s1a-muted">' + esc(state.type.name) + ", " + esc(o.label.toLowerCase()) + (o.label === o.duration ? "" : " (" + esc(o.duration) + ")") + ". Times shown are the start time. Then add your details" + (cfg.paymentsOnline ? " and pay securely to confirm." : " to request it.") + "</p>";
       if (o.calendarUrl) {
         html += '<div class="s1a-cal"><iframe src="' + esc(o.calendarUrl) + '" title="Choose a date and time for ' + esc(o.label) +
           '" scrolling="no" id="s1a-cal-' + esc(o.id) + '"></iframe></div>';

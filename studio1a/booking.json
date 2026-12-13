@@ -1,6 +1,7 @@
 {
-  "_readme": "Prices and GHL calendar links for the booking chooser. Prices are proposals to confirm with Rich. Paste each GHL calendar's booking link into calendarUrl; an empty calendarUrl shows a 'send us your preferred time' message instead.",
-  "ghlOrigin": "https://app.positivesigns.uk",
+  "_readme": "Prices and GHL calendar links for the booking chooser. Prices are proposals to confirm with Rich. Paste each GHL calendar's booking link into calendarUrl; an empty calendarUrl shows a 'send us your preferred time' message instead. Set paymentsOnline to true once Stripe is connected in GHL and payments are switched on in each calendar.",
+  "ghlOrigin": "https://hub.positivesigns.community",
+  "paymentsOnline": false,
   "enquiryFormUrl": "",
   "email": "hello@positivesigns.community",
   "phone": "020 8064 0192",
@@ -20,21 +21,21 @@
           "label": "1 hour",
           "duration": "1 hour",
           "price": 60,
-          "calendarUrl": ""
+          "calendarUrl": "https://hub.positivesigns.community/widget/bookings/studio-1a-hourly-hire-1-hour"
         },
         {
           "id": "hourly-2",
           "label": "2 hours",
           "duration": "2 hours",
           "price": 120,
-          "calendarUrl": ""
+          "calendarUrl": "https://hub.positivesigns.community/widget/bookings/studio-1a-hourly-hire-2-hours"
         },
         {
           "id": "hourly-3",
           "label": "3 hours",
           "duration": "3 hours",
           "price": 180,
-          "calendarUrl": ""
+          "calendarUrl": "https://hub.positivesigns.community/widget/bookings/studio-1a-hourly-hire-3-hours"
         }
       ]
     },
@@ -50,7 +51,7 @@
           "detail": "4 hours, morning, afternoon or evening",
           "duration": "4 hours",
           "price": 200,
-          "calendarUrl": ""
+          "calendarUrl": "https://hub.positivesigns.community/widget/bookings/studio-1a-half-day"
         },
         {
           "id": "full-day",
@@ -58,7 +59,7 @@
           "detail": "8 hours of studio time",
           "duration": "8 hours",
           "price": 360,
-          "calendarUrl": ""
+          "calendarUrl": "https://hub.positivesigns.community/widget/bookings/studio-1a-full-day"
         }
       ]
     },
@@ -73,7 +74,7 @@
           "detail": "2 hours with set-up, recording and files",
           "duration": "2 hours",
           "price": 150,
-          "calendarUrl": ""
+          "calendarUrl": "https://hub.positivesigns.community/widget/bookings/studio-1a-podcast-package"
         }
       ]
     },
@@ -88,14 +89,14 @@
           "label": "2 hours with videographer",
           "duration": "2 hours",
           "price": 190,
-          "calendarUrl": ""
+          "calendarUrl": "https://hub.positivesigns.community/widget/bookings/studio-1a-videographer-2-hours"
         },
         {
           "id": "assisted-4",
           "label": "Half day with videographer",
           "duration": "4 hours",
           "price": 340,
-          "calendarUrl": ""
+          "calendarUrl": "https://hub.positivesigns.community/widget/bookings/studio-1a-videographer-half-day"
         }
       ]
     },
