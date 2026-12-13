@@ -3,7 +3,7 @@
    Colours chosen for WCAG 2.2 AA contrast; see README for the checked pairs. */
 
 .psc {
-  --psc-orange: #fe6c02;        /* brand orange: decoration and large shapes only */
+  --psc-orange: #ff6c14;        /* brand orange: backgrounds with dark text, decoration */
   --psc-orange-ink: #c2410c;    /* orange for text and buttons on white (5.2:1) */
   --psc-orange-soft: #fff3ea;
   --psc-green: #5c8f22;         /* brand bar green, decoration only */
@@ -61,12 +61,12 @@
   border: 2px solid transparent; transition: transform .15s ease, background-color .15s ease;
 }
 .psc .psc-btn:hover { transform: translateY(-1px); }
-.psc .psc-btn--primary { background: var(--psc-orange-ink); color: #fff; }
-.psc .psc-btn--primary:hover { background: #9a3412; }
-.psc .psc-btn--ghost { border-color: var(--psc-orange-ink); color: var(--psc-orange-ink); background: #fff; }
+.psc .psc-btn--primary { background: var(--psc-orange); color: var(--psc-ink); }
+.psc .psc-btn--primary:hover { background: #ff8a40; }
+.psc .psc-btn--ghost { border-color: var(--psc-ink); color: var(--psc-ink); background: #fff; }
 .psc .psc-btn--ghost:hover { background: var(--psc-orange-soft); }
 .psc .psc-btn--light { background: #fff; color: var(--psc-ink); }
-.psc .psc-btn--outline-light { border-color: #fff; color: #fff; }
+.psc .psc-btn--outline-light { border-color: var(--psc-ink); color: var(--psc-ink); }
 .psc-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 
 .psc-eyebrow {
@@ -171,8 +171,8 @@
 .psc-studio__list li { padding: .6rem 1rem; border: 1px solid #4a4f58; border-radius: 999px; color: #fff; font-weight: 600; font-size: .95rem; }
 
 /* Final CTA */
-.psc-cta { background: var(--psc-orange-ink); color: #fff; padding: clamp(3rem, 7vw, 5rem) 0; }
-.psc-cta h2 { color: #fff; }
+.psc-cta { background: var(--psc-orange); color: var(--psc-ink); padding: clamp(3rem, 7vw, 5rem) 0; }
+.psc-cta h2 { color: var(--psc-ink); }
 .psc-cta__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
 .psc-cta__inner > div:first-child { max-width: 36rem; }
 .psc-cta .psc-actions { margin-top: 0; }
