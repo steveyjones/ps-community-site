@@ -24,6 +24,19 @@
     document.body.appendChild(root);
   }
   if (root.getAttribute("data-psc-loaded")) return;
+
+  // Let the site run edge to edge: clear padding and width limits on the
+  // GHL section/row/column wrappers around the code element.
+  (function freeWrappers(el) {
+    for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      p.style.setProperty("padding", "0", "important");
+      p.style.setProperty("margin-left", "0", "important");
+      p.style.setProperty("margin-right", "0", "important");
+      p.style.setProperty("max-width", "none", "important");
+      p.style.setProperty("width", "100%", "important");
+      p.style.setProperty("border", "0", "important");
+    }
+  })(root);
   root.setAttribute("data-psc-loaded", "1");
 
   var page = (root.getAttribute("data-page") || "home").replace(/[^a-z0-9-]/gi, "");
