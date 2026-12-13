@@ -153,8 +153,8 @@
 .psai-hero__note { margin-top: 1rem; font-size: .9rem; }
 
 /* Mock dashboard (illustration) */
-.psai-dash {
-  position: relative; max-width: 940px; margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+.psai .psai-dash {
+  position: relative; max-width: 940px; margin: clamp(3rem, 7vw, 4.5rem) auto 0;
   border-radius: var(--radius) var(--radius) 0 0; border: 1px solid var(--line); border-bottom: 0;
   background: #fff; box-shadow: 0 -10px 60px rgba(22,36,26,.10); text-align: left; overflow: hidden;
 }
