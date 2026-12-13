@@ -104,9 +104,12 @@
     if (window.console) console.error("[s1a]", err);
   }
 
+  var renderSeq = 0;
   function render() {
     var page = currentPage();
+    var seq = ++renderSeq;
     get("pages/" + page + ".html").then(function (html) {
+      if (seq !== renderSeq) return; // a newer navigation has started
       main.innerHTML = html;
       document.title = TITLES[page] || TITLES.home;
       shell.setAttribute("data-page", page);
