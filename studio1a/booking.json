@@ -1,6 +1,13 @@
 {
-  "_readme": "Prices and GHL calendar links for the booking chooser. Prices are proposals to confirm with Rich. Paste each GHL calendar's booking link into calendarUrl; an empty calendarUrl shows a 'send us your preferred time' message instead. Set paymentsOnline to true once Stripe is connected in GHL and payments are switched on in each calendar.",
+  "_readme": "Prices and GHL calendar links for the booking chooser. Prices are proposals to confirm with Rich. Paste each GHL calendar's booking link into calendarUrl; an empty calendarUrl shows a 'send us your preferred time' message instead. Set paymentsOnline to true once Stripe is connected in GHL and payments are switched on in each calendar. rentalsUrl: when set, the Book page embeds this GHL Rentals booking page (one listing with add-ons) instead of the step-by-step chooser; the 9 calendars stay for staff and maintenance bookings.",
   "ghlOrigin": "https://hub.positivesigns.community",
+  "rentalsUrl": "https://hub.positivesigns.community/rentals/studio-1a/rl/6b1ef3142d1d495f44719bae",
+  "rentalsHints": {
+    "hourly": "Pick your start and end time. It is £60 an hour.",
+    "day": "Book 4 hours for a half day or 8 hours for a full day. The day discount is taken off automatically.",
+    "podcast": "Book 2 hours, then tap Add on Podcast set-up so the mics and cameras are ready when you arrive.",
+    "assisted": "Pick your times, then tap Add on Videographer (George). George works Monday to Friday, 9am to 5pm."
+  },
   "paymentsOnline": false,
   "enquiryFormUrl": "",
   "email": "hello@positivesigns.community",

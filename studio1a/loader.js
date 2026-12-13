@@ -169,7 +169,7 @@
     });
 
     var chooser = scope.querySelector("[data-s1a-chooser]");
-    if (chooser) Chooser(chooser, cfg);
+    if (chooser) { if (cfg.rentalsUrl) Rentals(chooser, cfg); else Chooser(chooser, cfg); }
 
     // Quick "Book" links: #/book?type=podcast preselects a type
     scope.querySelectorAll("[data-s1a-video]").forEach(function (slot) {
@@ -187,6 +187,33 @@
       (t.options || []).forEach(function (o) { if (o.id === id) found = o; });
     });
     return found;
+  }
+
+  // ---------- Rentals booking page ----------
+  // One GHL Rentals listing handles dates, times, length, add-ons and the deposit.
+  // #/book?type=podcast shows a short tip for that kind of booking above it.
+  function Rentals(el, cfg) {
+    var q = (location.hash.split("?")[1] || "").match(/type=([a-z0-9-]+)/i);
+    var hint = q && cfg.rentalsHints ? cfg.rentalsHints[q[1]] : "";
+    var links = (cfg.types || []).filter(function (t) { return t.kind === "link"; });
+    var html = '<div class="s1a-rent__intro">' +
+      '<ol class="s1a-rent__how" aria-label="How booking works">' +
+      "<li><strong>Pick your times.</strong> Only free times show, with " + esc((cfg.bufferMinutes || 30) + " minutes") + " kept clear between bookings.</li>" +
+      "<li><strong>Add extras.</strong> A videographer or podcast set-up, if you want them.</li>" +
+      "<li><strong>Confirm.</strong> You get an email straight away. The " + money(cfg.deposit || 0) + " security deposit is refunded after your session.</li>" +
+      "</ol>" +
+      (hint ? '<p class="s1a-rent__hint" role="note">' + esc(hint) + "</p>" : "") +
+      "</div>" +
+      '<div class="s1a-rent"><iframe src="' + esc(cfg.rentalsUrl) + '" title="Book Studio 1A: choose dates, times and extras" loading="eager"></iframe></div>' +
+      '<p class="s1a-muted s1a-rent__alt">Booking form not showing? <a href="' + esc(cfg.rentalsUrl) + '" target="_blank" rel="noopener">Open it in a new tab</a>.</p>';
+    if (links.length) {
+      html += '<ul class="s1a-rent__links">';
+      links.forEach(function (t) {
+        html += '<li><a class="s1a-card s1a-card--link" href="' + esc(t.href) + '"><strong>' + esc(t.name) + "</strong><span>" + esc(t.lead) + "</span></a></li>";
+      });
+      html += "</ul>";
+    }
+    el.innerHTML = html;
   }
 
   // ---------- booking chooser ----------
