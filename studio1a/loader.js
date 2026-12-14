@@ -19,7 +19,7 @@
     document.querySelector('script[src*="studio1a"][src$="loader.js"]');
   var BASE = script ? script.src.replace(/loader\.js(\?.*)?$/, "") : "./";
 
-  var PAGES = ["home", "studio", "podcast", "content", "pricing", "memberships", "book", "faqs", "contact"];
+  var PAGES = ["home", "studio", "podcast", "content", "pricing", "memberships", "book", "faqs", "contact", "privacy", "terms"];
   var TITLES = {
     home: "Studio 1A Upminster – podcast, video and content studio",
     studio: "Explore the studio – Studio 1A Upminster",
@@ -29,7 +29,9 @@
     memberships: "Memberships – Studio 1A Upminster",
     book: "Book the studio – Studio 1A Upminster",
     faqs: "FAQs – Studio 1A Upminster",
-    contact: "Contact – Studio 1A Upminster"
+    contact: "Contact – Studio 1A Upminster",
+    privacy: "Privacy policy – Studio 1A Upminster",
+    terms: "Terms of hire – Studio 1A Upminster"
   };
 
   var root = document.getElementById("s1a-root");
