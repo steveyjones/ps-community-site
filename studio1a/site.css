@@ -176,13 +176,25 @@
 .s1a-cta-band p { color: var(--muted); }
 .s1a[data-page="book"] .s1a-cta-band { display: none; }
 .s1a-footer { background: #0e0f11; padding: 3.5rem 0 1.5rem; color: var(--muted); font-size: .95rem; }
-.s1a-footer__grid { display: grid; grid-template-columns: 1.2fr .8fr 1.2fr; gap: 2rem; }
+.s1a-footer__grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr 1.3fr; gap: 2rem; }
+.s1a-footer__head { color: var(--text); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .6rem; }
+.s1a-footer a { color: var(--text); }
+.s1a-footer a:hover { color: var(--amber); }
 .s1a-footer__brand { font-family: "Space Grotesk", sans-serif; color: var(--text); font-weight: 700; font-size: 1.2rem; margin-bottom: .75rem; }
 .s1a-footer address { margin-bottom: 1rem; }
 .s1a-footer nav a { display: inline-flex; min-height: 36px; align-items: center; color: var(--text); text-decoration: none; }
 .s1a-footer nav a:hover { color: var(--amber); }
-.s1a-footer__legal { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; }
-@media (max-width: 760px) { .s1a-footer__grid { grid-template-columns: 1fr; } }
+.s1a-footer__legal { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+.s1a-footer__legal-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.s1a-legal { max-width: 760px; }
+.s1a-legal h2 { font-size: 1.35rem; margin: 2.25rem 0 .75rem; }
+.s1a-legal h2:first-child { margin-top: 0; }
+.s1a-legal p, .s1a-legal li { color: var(--muted); line-height: 1.7; }
+.s1a-legal strong { color: var(--text); }
+.s1a-legal ul { padding-left: 1.25rem; margin: .5rem 0 1rem; }
+.s1a-legal li { margin: .35rem 0; }
+@media (max-width: 900px) { .s1a-footer__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .s1a-footer__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Booking chooser ---------- */
 .s1a-book { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3.5rem, 8vw, 6rem); }
