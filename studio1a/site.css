@@ -262,13 +262,14 @@
 .s1a-rent__hint { background: rgba(245,179,65,.1); border: 1px solid rgba(245,179,65,.45); border-radius: 12px; padding: .8rem 1rem; color: var(--text); margin: 0 0 1rem; }
 .s1a-rent { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #141518; }
 /* The frame is one screen tall and scrolls inside itself, so GHL pop-ups (fixed to the frame) open where people can see them */
-.s1a .s1a-rent iframe { width: 100%; height: calc(100vh - 100px); height: calc(100dvh - 96px); min-height: 560px; border: 0; display: block; }
+.s1a .s1a-rent iframe { width: 100%; height: calc(100vh - 100px); height: calc(100dvh - 96px); min-height: 560px; max-height: 920px; border: 0; display: block; }
+.s1a-rentwrap { display: flex; flex-direction: column; }
 .s1a-rent__alt { margin-top: .75rem; font-size: .9rem; }
 .s1a-rent__links { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .s1a-card--link { text-decoration: none; color: var(--muted); gap: .3rem; }
 .s1a-card--link strong { color: var(--text); }
 .s1a-card--link:hover, .s1a-card--link:focus-visible { border-color: var(--amber); }
-@media (max-width: 900px) { .s1a-rent__how, .s1a-rent__links { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .s1a .s1a-rent iframe { min-height: 0; max-height: none; } .s1a-rent__intro { order: 3; margin-top: 1.25rem; } .s1a-rent__how, .s1a-rent__links { grid-template-columns: 1fr; } }
 /* Enquiry form: GHL's form is white with a blue button; inverting it gives a dark panel and an amber button (the button is set to #0042CA in GHL for this) */
 .s1a-form { margin-top: 1.25rem; border-radius: var(--radius); overflow: hidden; }
 .s1a .s1a-form iframe { width: 100%; min-height: 640px; border: 0; display: block; filter: invert(0.92); }
@@ -301,3 +302,10 @@
 .s1a-video iframe { width: 100%; height: 100%; border: 0; }
 
 @media (prefers-reduced-motion: reduce) { .s1a * { transition: none !important; scroll-behavior: auto !important; } }
+/* Book page on phones: short heading so the booking frame (and GHL's Book now bar) fits on the first screen */
+@media (max-width: 900px) {
+  .s1a-hero--book { padding-top: 1.25rem !important; }
+  .s1a-hero--book .s1a-eyebrow, .s1a-hero--book .s1a-hero__lead { display: none; }
+  .s1a-hero--book h1 { margin: 0; font-size: 1.9rem; }
+  .s1a-hero--book + .s1a-book { padding-top: .9rem; }
+}
