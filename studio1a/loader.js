@@ -295,6 +295,21 @@
       html += "</ul>";
     }
     el.innerHTML = html;
+    // GHL opens its booking sheet at the bottom of the frame. When someone taps into the frame
+    // while part of it is off screen, line the frame up under the header so the sheet is in view.
+    var frame = el.querySelector(".s1a-rent iframe");
+    var snap = function () {
+      if (!frame.isConnected) { window.removeEventListener("blur", snap); return; }
+      setTimeout(function () {
+        if (document.activeElement !== frame) return;
+        var r = frame.getBoundingClientRect();
+        var head = (shell.querySelector(".s1a-header") || {}).offsetHeight || 0;
+        if (r.top < head - 2 || r.bottom > window.innerHeight + 2) {
+          window.scrollTo({ top: window.scrollY + r.top - head - 8, behavior: "smooth" });
+        }
+      }, 0);
+    };
+    window.addEventListener("blur", snap);
   }
 
   // ---------- booking chooser ----------
