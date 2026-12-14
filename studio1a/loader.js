@@ -277,15 +277,16 @@
     var q = (location.hash.split("?")[1] || "").match(/type=([a-z0-9-]+)/i);
     var hint = q && cfg.rentalsHints ? cfg.rentalsHints[q[1]] : "";
     var links = (cfg.types || []).filter(function (t) { return t.kind === "link"; });
-    var html = '<div class="s1a-rent__intro">' +
+    var html = '<div class="s1a-rentwrap">' + (hint ? '<p class="s1a-rent__hint" role="note">' + esc(hint) + "</p>" : "") +
+      '<div class="s1a-rent__intro">' +
       '<ol class="s1a-rent__how" aria-label="How booking works">' +
       "<li><strong>Pick your times.</strong> Only free times show, with " + esc((cfg.bufferMinutes || 30) + " minutes") + " kept clear between bookings.</li>" +
       "<li><strong>Add extras.</strong> A videographer or podcast set-up, if you want them.</li>" +
       "<li><strong>Confirm.</strong> You get an email straight away. The " + money(cfg.deposit || 0) + " security deposit is refunded after your session.</li>" +
       "</ol>" +
-      (hint ? '<p class="s1a-rent__hint" role="note">' + esc(hint) + "</p>" : "") +
       "</div>" +
       '<div class="s1a-rent"><iframe src="' + esc(cfg.rentalsUrl) + '" title="Book Studio 1A: choose dates, times and extras" loading="eager"></iframe></div>' +
+      "</div>" +
       '<p class="s1a-muted s1a-rent__alt">Booking form not showing? <a href="' + esc(cfg.rentalsUrl) + '" target="_blank" rel="noopener">Open it in a new tab</a>.</p>';
     if (links.length) {
       html += '<ul class="s1a-rent__links">';
@@ -298,6 +299,22 @@
     // GHL opens its booking sheet at the bottom of the frame. When someone taps into the frame
     // while part of it is off screen, line the frame up under the header so the sheet is in view.
     var frame = el.querySelector(".s1a-rent iframe");
+    // On phones GHL pins its Book now bar to the bottom of the frame, so size the frame to end
+    // at the bottom of the screen: the bar is then visible without scrolling.
+    var phone = window.matchMedia("(max-width: 900px)");
+    var lastW = 0;
+    var fit = function () {
+      if (!frame.isConnected) { window.removeEventListener("resize", fit); return; }
+      if (window.innerWidth === lastW) return; // ignore iOS toolbar show/hide
+      lastW = window.innerWidth;
+      if (!phone.matches) { frame.style.height = ""; return; }
+      var head = (shell.querySelector(".s1a-header") || {}).offsetHeight || 0;
+      var top = frame.getBoundingClientRect().top + window.scrollY;
+      var h = Math.min(window.innerHeight - top - 12, window.innerHeight - head - 12);
+      frame.style.height = Math.max(440, h) + "px";
+    };
+    window.addEventListener("resize", fit);
+    requestAnimationFrame(fit);
     var snap = function () {
       if (!frame.isConnected) { window.removeEventListener("blur", snap); return; }
       setTimeout(function () {
