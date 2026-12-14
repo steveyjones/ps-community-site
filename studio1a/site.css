@@ -262,6 +262,27 @@
 /* Enquiry form: GHL's form is white with a blue button; inverting it gives a dark panel and an amber button (the button is set to #0042CA in GHL for this) */
 .s1a-form { margin-top: 1.25rem; border-radius: var(--radius); overflow: hidden; }
 .s1a .s1a-form iframe { width: 100%; min-height: 640px; border: 0; display: block; filter: invert(0.92); }
+/* Native enquiry form */
+.s1a-enq { margin-top: 1.25rem; display: grid; gap: 1.1rem; }
+.s1a-enq__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+@media (max-width: 560px) { .s1a-enq__row { grid-template-columns: 1fr; } }
+.s1a-enq__field { display: grid; gap: .4rem; }
+.s1a-enq label { color: var(--text); font-weight: 600; font-size: .95rem; }
+.s1a-enq__opt { color: var(--muted); font-weight: 400; }
+.s1a .s1a-enq input, .s1a .s1a-enq textarea { width: 100%; box-sizing: border-box; background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; font: inherit; font-size: 1rem; transition: border-color .15s, box-shadow .15s; }
+.s1a .s1a-enq textarea { resize: vertical; min-height: 140px; }
+.s1a .s1a-enq input:hover, .s1a .s1a-enq textarea:hover { border-color: #4a4b52; }
+.s1a .s1a-enq input:focus, .s1a .s1a-enq textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245,179,65,.25); }
+.s1a .s1a-enq [aria-invalid="true"] { border-color: #ff7a6e; }
+.s1a-enq__hint, .s1a-enq__small { color: var(--muted); font-size: .88rem; margin: 0; }
+.s1a-enq__error { color: #ff9a90; font-size: .88rem; margin: 0; }
+.s1a-enq__status { margin: 0; color: var(--muted); font-size: .92rem; min-height: 1.2em; }
+.s1a-enq .s1a-btn { justify-self: start; }
+.s1a-enq .s1a-btn[disabled] { opacity: .7; cursor: progress; }
+.s1a-enq__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.s1a-enq--done { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+.s1a-enq--done h3 { margin: 0 0 .4rem; }
+.s1a-enq--done p { color: var(--muted); margin: 0; }
 .s1a-soon { margin-top: 1.25rem; padding: 1.75rem; border: 2px dashed var(--line); border-radius: var(--radius); }
 .s1a-soon p { color: var(--muted); }
 

@@ -161,7 +161,9 @@
 
     // FAQ accordions use <details>, nothing to do. Booking chooser:
     scope.querySelectorAll("[data-s1a-form]").forEach(function (slot) {
-      if (cfg.enquiryFormUrl) {
+      if (cfg.enquiryWebhookUrl) {
+        EnquiryForm(slot, cfg);
+      } else if (cfg.enquiryFormUrl) {
         slot.innerHTML = '<div class="s1a-form"><iframe src="' + esc(cfg.enquiryFormUrl) + '" title="Send us a message" id="s1a-enquiry-form" data-form-id="' + esc(cfg.enquiryFormUrl.split("/").pop()) + '"></iframe></div>';
         loadEmbedScript();
       } else {
@@ -181,6 +183,83 @@
         '?rel=0&cc_load_policy=1" title="' + esc(slot.getAttribute("data-s1a-video-title") || "Video") +
         '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     });
+  }
+
+  // ---------- native enquiry form ----------
+  // Our own form, styled like the site. It posts to a GHL inbound webhook; the
+  // GHL workflow on that webhook creates or updates the contact and emails the studio.
+  function EnquiryForm(slot, cfg) {
+    var started = Date.now();
+    slot.innerHTML =
+      '<form class="s1a-enq" novalidate>' +
+      '<div class="s1a-enq__row">' +
+      field("first_name", "First name", "text", "given-name", true) +
+      field("last_name", "Last name", "text", "family-name", false) +
+      "</div>" +
+      field("email", "Email", "email", "email", true) +
+      field("phone", "Phone <span class=\"s1a-enq__opt\">(optional)</span>", "tel", "tel", false) +
+      '<div class="s1a-enq__field"><label for="s1a-enq-message">Your message <span aria-hidden="true">*</span></label>' +
+      '<textarea id="s1a-enq-message" name="message" rows="5" required aria-required="true" aria-describedby="s1a-enq-message-hint"></textarea>' +
+      '<p class="s1a-enq__hint" id="s1a-enq-message-hint">What would you like to book or ask? Dates, times and any access needs help us reply faster.</p>' +
+      '<p class="s1a-enq__error" id="s1a-enq-message-err" hidden></p></div>' +
+      '<div class="s1a-enq__trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<p class="s1a-enq__small">By sending this you agree to our <a href="#/terms">terms</a>. We use your details only to reply; see our <a href="#/privacy">privacy policy</a>.</p>' +
+      '<button class="s1a-btn s1a-btn--primary s1a-btn--lg" type="submit">Send message</button>' +
+      '<p class="s1a-enq__status" role="status" aria-live="polite"></p>' +
+      "</form>";
+
+    function field(name, label, type, ac, req) {
+      return '<div class="s1a-enq__field"><label for="s1a-enq-' + name + '">' + label + (req ? ' <span aria-hidden="true">*</span>' : "") + "</label>" +
+        '<input id="s1a-enq-' + name + '" name="' + name + '" type="' + type + '" autocomplete="' + ac + '"' +
+        (req ? ' required aria-required="true"' : "") + ' aria-describedby="s1a-enq-' + name + '-err">' +
+        '<p class="s1a-enq__error" id="s1a-enq-' + name + '-err" hidden></p></div>';
+    }
+
+    var form = slot.querySelector("form");
+    var status = form.querySelector(".s1a-enq__status");
+    var btn = form.querySelector("button");
+
+    function setError(name, msg) {
+      var input = form.elements[name];
+      var err = form.querySelector("#s1a-enq-" + name + "-err");
+      if (msg) { err.textContent = msg; err.hidden = false; input.setAttribute("aria-invalid", "true"); }
+      else { err.hidden = true; input.removeAttribute("aria-invalid"); }
+      if (name === "message") input.setAttribute("aria-describedby", msg ? "s1a-enq-message-err s1a-enq-message-hint" : "s1a-enq-message-hint");
+      return !msg;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (n) { return (form.elements[n].value || "").trim(); };
+      var ok = true, first = null;
+      [["first_name", v("first_name") ? "" : "Please enter your first name."],
+       ["email", /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email")) ? "" : "Please enter a valid email address."],
+       ["message", v("message") ? "" : "Please write a short message."]].forEach(function (c) {
+        if (!setError(c[0], c[1])) { ok = false; if (!first) first = c[0]; }
+      });
+      if (!ok) { form.elements[first].focus(); status.textContent = "Please check the highlighted fields."; return; }
+
+      // Quiet spam checks: bots fill the hidden field or submit instantly
+      if (v("website") || Date.now() - started < 3000) { done(); return; }
+
+      btn.disabled = true; btn.textContent = "Sending…"; status.textContent = "";
+      var body = new URLSearchParams({
+        first_name: v("first_name"), last_name: v("last_name"), email: v("email"), phone: v("phone"),
+        message: v("message"), source: "Studio 1A website", page: location.href
+      });
+      fetch(cfg.enquiryWebhookUrl, { method: "POST", body: body })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); done(); })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = "Send message";
+          status.textContent = "Sorry, that did not send. Please try again, or call us" + (cfg.phone ? " on " + cfg.phone : "") + ".";
+        });
+    });
+
+    function done() {
+      slot.innerHTML = '<div class="s1a-enq s1a-enq--done" tabindex="-1"><h3>Thanks, your message is on its way</h3>' +
+        "<p>We usually reply within one working day.</p></div>";
+      slot.firstChild.focus();
+    }
   }
 
   function findOption(id) {
